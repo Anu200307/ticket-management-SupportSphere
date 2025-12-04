@@ -80,8 +80,7 @@ const Navbar = () => {
             <NavLink
               onClick={() => setModalOpen(true)}
               className={({ isActive }) =>
-                `group flex flex-col cursor-pointer items-center justify-center  rounded-md w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 p-1 ${
-                  isActive ? "hover:bg-blue-600 focus:bg-gray-700" : ""
+                `group flex flex-col cursor-pointer items-center justify-center  rounded-md w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 p-1 ${isActive ? "hover:bg-blue-600 focus:bg-gray-700" : ""
                 } hover:active:scale-95 transition-all duration-150 hover:shadow-md active:shadow-inner`
               }
               type="button"
@@ -98,8 +97,7 @@ const Navbar = () => {
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `group flex flex-col cursor-pointer items-center justify-center rounded-md w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 p-1 ${
-                  isActive ? "hover:bg-blue-600 focus:bg-gray-700" : ""
+                `group flex flex-col cursor-pointer items-center justify-center rounded-md w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 p-1 ${isActive ? "hover:bg-blue-600 focus:bg-gray-700" : ""
                 } hover:active:scale-95 transition-all duration-150 hover:shadow-md active:shadow-inner`
               }
               type="button"
@@ -146,17 +144,20 @@ const Navbar = () => {
             <div
               tabIndex="-1"
               aria-hidden="true"
-              className="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 w-full h-screen flex justify-center items-center shadow-xl/30"
+              className="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 w-full h-screen flex justify-center items-center bg-black/60 backdrop-blur-sm"
             >
               <div className="relative p-4 w-full max-w-md max-h-full">
-                <div className="relative bg-white rounded-lg shadow-xl/60">
-                  <div className="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600 border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="relative bg-[#1f2937] rounded-lg shadow-xl">
+
+                  {/* Header */}
+                  <div className="flex items-center justify-between p-4 md:p-5 border-b border-gray-700 rounded-t">
+                    <h3 className="text-lg font-semibold text-white">
                       Need Help? Submit a Ticket
                     </h3>
+
                     <button
                       type="button"
-                      className="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white"
+                      className="text-gray-400 hover:bg-gray-700 hover:text-white rounded-lg text-sm w-8 h-8 flex justify-center items-center"
                       onClick={() => setModalOpen(false)}
                     >
                       <svg
@@ -174,16 +175,18 @@ const Navbar = () => {
                           d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"
                         />
                       </svg>
-                      <span className="sr-only">Close modal</span>
                     </button>
                   </div>
 
+                  {/* Form */}
                   <form className="p-4 md:p-5" onSubmit={handleSubmit}>
                     <div className="grid gap-4 mb-4 grid-cols-2">
+
+                      {/* Title */}
                       <div className="col-span-2">
                         <label
                           htmlFor="title"
-                          className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                          className="block mb-2 text-sm font-medium text-gray-300"
                         >
                           Title
                         </label>
@@ -191,79 +194,81 @@ const Navbar = () => {
                           type="text"
                           name="name"
                           id="title"
-                          className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                          className="bg-gray-800 border border-gray-600 text-gray-200 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                           placeholder="Enter a title"
                           required=""
                           value={formData.title}
                           onChange={handleChange}
                         />
                         {errors.title && (
-                          <p className="text-red-500 text-sm mt-1">
-                            {errors.title}
-                          </p>
+                          <p className="text-red-400 text-sm mt-1">{errors.title}</p>
                         )}
                       </div>
 
+                      {/* Priority */}
                       <div className="col-span-2 sm:col-span-1">
                         <label
                           htmlFor="priority"
-                          className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                          className="block mb-2 text-sm font-medium text-gray-300"
                         >
                           Priority
                         </label>
                         <select
                           id="priority"
-                          className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500"
+                          className="bg-gray-800 border border-gray-600 text-gray-200 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
                           value={formData.priority}
                           onChange={handleChange}
                         >
-                          <option defaultValue="priority">
-                            Select Priority
-                          </option>
+                          <option defaultValue="priority">Select Priority</option>
                           <option value="low">Low</option>
                           <option value="medium">Medium</option>
                           <option value="high">High</option>
                         </select>
+
                         {errors.priority && (
-                          <p className="text-red-500 text-sm mt-1">
-                            {errors.priority}
-                          </p>
+                          <p className="text-red-400 text-sm mt-1">{errors.priority}</p>
                         )}
                       </div>
 
+                      {/* Description */}
                       <div className="col-span-2">
                         <label
                           htmlFor="description"
-                          className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                          className="block mb-2 text-sm font-medium text-gray-300"
                         >
                           Give Some Description
                         </label>
                         <textarea
                           id="description"
                           rows="4"
-                          className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                          className="block w-full p-2.5 text-sm text-gray-200 bg-gray-800 rounded-lg border border-gray-600 focus:ring-blue-500 focus:border-blue-500"
                           placeholder="Write the description of your request"
                           value={formData.description}
                           onChange={handleChange}
                         ></textarea>
+
                         {errors.description && (
-                          <p className="text-red-500 text-sm mt-1">
+                          <p className="text-red-400 text-sm mt-1">
                             {errors.description}
                           </p>
                         )}
                       </div>
                     </div>
+
+                    {/* Submit Button */}
                     <button
                       type="submit"
-                      className="text-white inline-flex justify-center items-center cursor-pointer bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 w-full"
+                      className="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 w-full"
                     >
                       Submit a New Ticket
                     </button>
+
                     <ToastContainer />
                   </form>
                 </div>
               </div>
             </div>
+
           )}
         </div>
       </div>
