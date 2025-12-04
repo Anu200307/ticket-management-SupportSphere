@@ -236,7 +236,7 @@ const Dashbord = () => {
 
         <div className="relative overflow-x-auto shadow-md sm:rounded-lg px-4">
           {filteredTickets.length === 0 ? (
-            <caption className="text-2xl flex items-center justify-center font-roboto text-red-700">
+            <caption className="text-2xl flex items-center justify-center font-roboto text-blue-700">
               There is no Ticket in this filter....
             </caption>
           ) : (
